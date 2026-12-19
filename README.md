@@ -171,7 +171,7 @@ La liste ci-dessous reflète les ports configurés dans le code. Les ports TCP e
 ### Configuration requise
 
 - Windows 10 ou Windows 11 ;
-- le compilateur C# du .NET Framework 4.x (`csc.exe`) dans l'un des emplacements recherchés par `build.bat` ;
+- le compilateur C# du .NET Framework 4.x (`csc.exe`) dans l'un des emplacements recherchés par `build.bat`, ou accessible via la variable d'environnement `CSC` ;
 - des droits administrateur pour lancer l'application, comme demandé par `src/app.manifest`.
 
 ### Étapes
@@ -182,7 +182,14 @@ cd EXE.exe
 build.bat
 ```
 
-Le script compile les sources de `src/` et produit `EXE.exe` à la racine du dépôt. Si la compilation échoue, consultez le message affiché et vérifiez que le compilateur requis est installé.
+Le script recherche `csc.exe` dans les emplacements .NET Framework 4.x usuels, puis dans le `PATH`. Pour sélectionner un compilateur précis, définissez `CSC` avant de lancer le script :
+
+```bat
+set "CSC=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+build.bat
+```
+
+Il compile les sources C# de `src/` et produit `EXE.exe` à la racine du dépôt. La compilation se fait d'abord dans un fichier temporaire : le binaire précédent est conservé si la compilation échoue, et remplacé seulement après une compilation réussie. Si la compilation échoue, consultez le message affiché et vérifiez que le compilateur requis est installé.
 
 > 🔍 **Avant de lancer le binaire :** examinez le code source et le script de compilation. L'application demande une élévation administrateur et peut modifier les règles du pare-feu.
 
