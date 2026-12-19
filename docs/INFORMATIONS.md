@@ -32,6 +32,6 @@ Depuis un terminal Windows, à la racine du dépôt :
 build.bat
 ```
 
-* *Le script cherche **csc.exe** dans les emplacements **.NET Framework** usuels, compile d'abord vers un fichier temporaire et ne remplace *EXE.exe* qu'après une compilation réussie*.
+* *Le script cherche **csc.exe** dans les emplacements **.NET Framework** usuels, puis dans le `PATH`. Vous pouvez choisir un compilateur en définissant la variable `CSC`. La compilation se fait d'abord vers un fichier temporaire et ne remplace *EXE.exe* qu'après une compilation réussie.*
 
 * *Consultez également le README, la politique de sécurité et le guide de contribution*.
